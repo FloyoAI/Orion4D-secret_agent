@@ -144,5 +144,5 @@ class GeneratePassphraseV2:
         except:
             return fallback
 
-NODE_CLASS_MAPPINGS = {"GeneratePassphraseV2": GeneratePassphraseV2}
-NODE_DISPLAY_NAME_MAPPINGS = {"GeneratePassphraseV2": "🔑 Passphrase Gen"}
+NODE_CLASS_MAPPINGS = {}
+NODE_DISPLAY_NAME_MAPPINGS = {}

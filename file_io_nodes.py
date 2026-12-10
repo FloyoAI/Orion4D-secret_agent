@@ -84,11 +84,9 @@ class Base64ToFileSaver:
         return (output_path,)
 
 NODE_CLASS_MAPPINGS = {
-    "AnyFileLoader": AnyFileLoader,
     "Base64ToFileSaver": Base64ToFileSaver
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "AnyFileLoader": "📂 Any File Loader (to Base64)",
     "Base64ToFileSaver": "💾 Base64 to File Saver"
 }

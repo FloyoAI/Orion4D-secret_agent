@@ -239,10 +239,8 @@ class OrionMassStorageRead:
 
 NODE_CLASS_MAPPINGS = {
     "OrionMassStorageWrite": OrionMassStorageWrite,
-    "OrionMassStorageRead": OrionMassStorageRead
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     "OrionMassStorageWrite": "💾 Pixel Mass Storage",
-    "OrionMassStorageRead": "📂 Pixel Mass Storage"
 }

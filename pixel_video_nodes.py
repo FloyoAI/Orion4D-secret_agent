@@ -317,10 +317,8 @@ class OrionPixelVideoDecoder:
 
 NODE_CLASS_MAPPINGS = {
     "OrionPixelVideoEncoder": OrionPixelVideoEncoder,
-    "OrionPixelVideoDecoder": OrionPixelVideoDecoder
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     "OrionPixelVideoEncoder": "🎞️ Pixel Video Encoder",
-    "OrionPixelVideoDecoder": "🎞️ Pixel Video Decoder"
 }

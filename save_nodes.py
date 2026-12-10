@@ -68,9 +68,7 @@ class SaveTextFile:
         return {}
 
 NODE_CLASS_MAPPINGS = {
-    "SaveTextFile": SaveTextFile
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "SaveTextFile": "💾 Save Text File"
 }
