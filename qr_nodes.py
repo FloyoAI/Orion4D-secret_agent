@@ -179,13 +179,11 @@ class OrionQRStats:
 NODE_CLASS_MAPPINGS = {
     "OrionQRGenerator": OrionQRGenerator,
     "OrionAztecGenerator": OrionAztecGenerator,
-    "OrionUniversalReader": OrionUniversalReader,
     "OrionQRStats": OrionQRStats,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     "OrionQRGenerator": "🟦 Generate QR Standard",
     "OrionAztecGenerator": "🔲 Generate Aztec Code",
-    "OrionUniversalReader": "👀 Universal Reader",
     "OrionQRStats": "ℹ️ QR Stats & Specs Helper",
 }
