@@ -1,4 +1,5 @@
 import os
+import re
 import base64
 import folder_paths
 import nodes
@@ -33,6 +34,27 @@ class AnyFileLoader:
         b64_str = base64.b64encode(file_bytes).decode('utf-8')
         print(f"📂 File Loaded: {file} ({len(file_bytes)} bytes)")
         return (b64_str, len(file_bytes))
+
+def open_new_output_file(output_dir, filename_prefix, extension):
+    """Creates a new file in the output folder and returns (file, path). Never replaces a file."""
+    extension = extension.strip().lstrip(".")
+    if not re.fullmatch(r"[A-Za-z0-9]+(\.[A-Za-z0-9]+)*", extension):
+        raise ValueError("The extension can only contain letters and digits, such as zip or tar.gz")
+
+    output_root = os.path.realpath(output_dir)
+    folder, name = os.path.split(os.path.join(output_root, filename_prefix))
+    folder = os.path.realpath(folder)
+    if not name or "\0" in name or os.path.commonpath([output_root, folder]) != output_root:
+        raise ValueError("The file name must stay in the output folder")
+
+    counter = 0
+    while True:
+        suffix = f"_{counter}" if counter else ""
+        path = os.path.join(folder, f"{name}{suffix}.{extension}")
+        try:
+            return open(path, "xb"), path
+        except FileExistsError:
+            counter += 1
 
 class Base64ToFileSaver:
     """
@@ -69,15 +91,8 @@ class Base64ToFileSaver:
             return ("Error",)
 
         # Génération nom unique
-        filename = f"{filename_prefix}.{extension}"
-        counter = 1
-        while os.path.exists(os.path.join(output_dir, filename)):
-            filename = f"{filename_prefix}_{counter}.{extension}"
-            counter += 1
-            
-        output_path = os.path.join(output_dir, filename)
-        
-        with open(output_path, "wb") as f:
+        f, output_path = open_new_output_file(output_dir, filename_prefix, extension)
+        with f:
             f.write(file_bytes)
             
         print(f"💾 File Saved: {output_path} ({len(file_bytes)} bytes)")
